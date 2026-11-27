@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.field-kit-runs/
+test-results/
+playwright-report/
+.DS_Store

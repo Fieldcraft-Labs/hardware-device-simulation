@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assess acceptance"
+  short_description: "Check each acceptance criterion against evidence"
+  default_prompt: "Use $field-kit-assess to check the delivered change against its build packet before accepting the completion claim."

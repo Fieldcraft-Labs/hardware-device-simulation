@@ -1,0 +1,4 @@
+interface:
+  display_name: "Challenge a build packet"
+  short_description: "Review a packet against its request and code"
+  default_prompt: "Use $field-kit-challenge for the current work, preserving existing decisions and authorisation."

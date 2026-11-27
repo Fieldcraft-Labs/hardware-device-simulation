@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compile a build packet"
+  short_description: "Quoted criteria, labelled assumptions, verification plan"
+  default_prompt: "Use $field-kit-compile for the current work, preserving existing decisions and authorisation."

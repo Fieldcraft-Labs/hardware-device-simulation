@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elicit requirements"
+  short_description: "Capture a request and resolve material gaps"
+  default_prompt: "Use $field-kit-elicit for the current work, preserving existing decisions and authorisation."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deliver a slice"
+  short_description: "Implement an approved packet with recorded verification"
+  default_prompt: "Use $field-kit-deliver to implement the approved build packet, recording real verification runs."

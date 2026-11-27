@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "build",
+  "id": "BUILD-001",
+  "revision": 1,
+  "intent": "A front-end developer can install @fieldcraft-labs/dot-matrix, put the dot-matrix display into their own design on a plain canvas, set its messages and look through a small documented API, and save and reload that look as a versioned preset. A playground shows it working with live controls, preset export and examples that aren't Datum's.",
+  "scope": [
+    "Set up the npm workspace with LICENSE (MIT), README, ARTWORK.md, Field Kit and component paths.",
+    "Create packages/shared: frame-cap timing, visibility (offscreen and hidden tab) and reduced-motion utilities. It is private and bundled into each published package.",
+    "Create packages/dot-matrix (@fieldcraft-labs/dot-matrix 0.1.0): the Datum-Works v3 dot-matrix renderer extracted and generalised behind createDotMatrix(canvas, options) with load, update, play, pause, destroy, replay and render. It has a 5x7 glyph set that callers can extend, versioned presets, typed errors, ESM output with type declarations, and is ready to publish.",
+    "Create playground/ (Vite): live controls for every setting, message editing, preset save, export and import, and at least two examples with content that isn't Datum's. One example sits inside a neutral casing authored in this repo.",
+    "Create checks/: Vitest unit tests and Playwright (Chromium) checks for the API, presets, fixed-grid behaviour, lifecycle, performance, the package contents and the artwork boundary."
+  ],
+  "nonGoals": [
+    "The Phosphor package or any change to the Datum-Works signal-display engine (next slice).",
+    "React or other framework wrappers, 21st.dev listings, a shadcn registry, or a React Bits submission.",
+    "Publishing to npm. The owner publishes.",
+    "Switching Datum-Works to the package (a later, separate slice).",
+    "Glyph cells other than 5x7, proportional fonts, or a WebGL renderer for the dot matrix.",
+    "Any Datum artwork, wordmark, housing image or site styling in this repository."
+  ],
+  "components": [
+    "repo",
+    "shared",
+    "dot-matrix",
+    "playground",
+    "checks"
+  ],
+  "constraints": [
+    "@fieldcraft-labs/dot-matrix has no runtime dependencies and no peer dependencies. Shared utilities are bundled into it at build time.",
+    "The package makes no network requests and touches no DOM outside the canvas it is given, apart from document visibility, IntersectionObserver on that canvas, and the prefers-reduced-motion media query.",
+    "Rendering stays on cached Canvas 2D sprite layers, as in the Datum-Works v3 renderer: no blur filters and no pixel readback during playback.",
+    "Nothing from Datum-Works public/brand/ or design/, and no Datum wordmark or slogan, is committed to this repository.",
+    "Work happens on a branch and lands by pull request. Nothing is published to npm."
+  ],
+  "request": {
+    "id": "REQ-001",
+    "revision": 1,
+    "sha256": "5c9d9573190b06ada575b21e6436358ffb236c6c38dd42423b32271fff331faf"
+  },
+  "decisions": [
+    {
+      "id": "D-001",
+      "text": "Licence the code MIT and exclude Datum artwork. The showcase uses neutral, generated casings and sample content that isn't Datum's; no Datum brand files are in the repo.",
+      "authority": "owner",
+      "record": "Owner answer to Q-1 (licence), AskUserQuestion in the Claude Code session, 2026-11-25. See elicitation.md."
+    },
+    {
+      "id": "D-002",
+      "text": "The packages are named @fieldcraft-labs/dot-matrix and @fieldcraft-labs/phosphor. Make them publish-ready; the owner does the npm publish.",
+      "authority": "owner",
+      "record": "Owner answer to Q-2 (packages), AskUserQuestion in the Claude Code session, 2026-11-25."
+    },
+    {
+      "id": "D-003",
+      "text": "Datum-Works switches to the packages later, in a separate slice, once the APIs settle.",
+      "authority": "owner",
+      "record": "Owner answer to Q-3 (Datum-Works), AskUserQuestion in the Claude Code session, 2026-11-25."
+    },
+    {
+      "id": "D-004",
+      "text": "The first slice covers the repo scaffold, the Dot Matrix core and the playground: licence, shared utilities, the dot-matrix core (load/update/play/pause/destroy, versioned presets), a playground with live controls and preset export, examples that aren't Datum's, and lifecycle and performance checks. Phosphor comes next; no React wrapper yet.",
+      "authority": "owner",
+      "record": "Owner answer to Q-4 (first slice), AskUserQuestion in the Claude Code session, 2026-11-25."
+    },
+    {
+      "id": "D-005",
+      "text": "Accept elicitation assumptions A-1 to A-7 as written in delivery/extraction/elicitation.md.",
+      "authority": "owner",
+      "record": "Owner message in the Claude Code session, 2026-11-25: \"assumptions are fine, write the spec.\""
+    }
+  ],
+  "approvalDecisionId": null,
+  "assumptions": [
+    {
+      "id": "A-001",
+      "text": "Tooling: npm workspaces (packages/dot-matrix, packages/phosphor later, packages/shared private and bundled, playground/), TypeScript, ESM build with .d.ts, Vite playground, Vitest unit tests, Playwright (Chromium) checks, Field Kit installed in this repo.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-002",
+      "text": "Core API: createDotMatrix(canvas, options) returns a handle with load(content), update(settings), play(), pause(), destroy(), plus replay(), paused, elapsed and render(ms). The core owns no buttons and no breakpoints; callers pass the lines to show. Reduced-motion, offscreen and hidden-tab pausing are on by default and can be overridden through options.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-003",
+      "text": "Glyphs: ship the existing 5x7 set. Lowercase input renders as uppercase. Callers can extend or replace the glyph map with their own 5x7 bitmaps. An unsupported character throws a typed error naming it.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-004",
+      "text": "Limits are configurable with bounded defaults: 1-4 lines per message, up to 64 characters per line, up to 16 messages.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-005",
+      "text": "Presets are versioned JSON { kind: \"dot-matrix\", version: 1, settings }. Built-in presets have neutral names (mint, amber, red, white); mint keeps the current Datum values without the Datum name. An unknown kind or version is rejected with a clear error. Out-of-range numbers are clamped.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-006",
+      "text": "Performance bar: Datum-Works AC-407 (BUILD-006) thresholds apply to the playground's default example: 25-31 renders/s at the 30fps cap, page at least 55fps at CPU x1 and 50fps at x4, longest task at most 50ms.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-007",
+      "text": "The playground is a neutral developer tool, not a Datum site. It follows the playbook's general process and accessibility rules but uses no Datum palette, type or assets.",
+      "status": "accepted",
+      "decisionId": "D-005"
+    },
+    {
+      "id": "A-008",
+      "text": "The extraction keeps Datum's treatment: with the mint preset and Datum's three messages, the package draws the same frames as Datum-Works src/components/dot-matrix.ts at commit 9dcf5eb. This makes the later Datum-Works switch (D-003) a drop-in. The Datum renderer and messages are used only inside the parity check, read from a local Datum-Works checkout, and never committed here.",
+      "status": "open",
+      "decisionId": null
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "Q-001",
+      "question": "How far should Dot Matrix's text model generalise (lowercase, more glyphs, more lines, custom fonts)?",
+      "blocking": false,
+      "resolution": "Owner accepted A-003 and A-004 (D-005)."
+    },
+    {
+      "id": "Q-002",
+      "question": "Does the Fieldcraft studio playbook govern the playground's look?",
+      "blocking": false,
+      "resolution": "Owner accepted A-007 (D-005)."
+    },
+    {
+      "id": "Q-003",
+      "question": "How should Phosphor generalise beyond Datum (working sizes, light patch, cross-origin and arbitrary SVG)?",
+      "blocking": false,
+      "resolution": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-001",
+      "statement": "@fieldcraft-labs/dot-matrix builds as its own installable ESM package with type declarations, no runtime dependencies, and a tarball holding only its build output, README, LICENSE and package.json.",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "For now, one home with two installable packages gives them independence without duplicating the supporting work."
+      },
+      "acceptance": [
+        {
+          "id": "AC-001",
+          "given": "a clean checkout after npm ci and npm run build",
+          "when": "packages/dot-matrix is packed with npm pack and the tarball is installed into an empty temporary project that imports createDotMatrix and a preset in a TypeScript file",
+          "then": "the tarball contains only package.json, README.md, LICENSE and files under dist/. package.json has name @fieldcraft-labs/dot-matrix, version 0.1.0, no dependencies or peerDependencies, and is not private. The consumer file type-checks with tsc --strict and bundles with esbuild without resolving any @fieldcraft-labs/shared import"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-001",
+          "acceptanceIds": [
+            "AC-001"
+          ],
+          "layer": "integration",
+          "method": "checks/pack.mjs runs npm pack, lists the tarball, reads package.json, installs the tarball into a temp directory with a consumer.ts fixture, then runs tsc --noEmit --strict and esbuild --bundle on it."
+        }
+      ]
+    },
+    {
+      "id": "FR-002",
+      "statement": "A caller drives the display with load, update, play, pause and destroy on a handle returned by createDotMatrix(canvas, options).",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "A small, documented API: load content, update settings, play, pause and destroy."
+      },
+      "acceptance": [
+        {
+          "id": "AC-002",
+          "given": "a display created on a bare canvas in Chromium with the messages ['HELLO'] and the mint preset, in view",
+          "when": "load is called with ['GOODBYE'], then update is called with the amber preset's colours",
+          "then": "after the transition the held characters spell GOODBYE, and lit cell centres change from the mint core colour to the amber core colour (within 8/255 per channel) without the canvas element being replaced",
+          "quote": "A small, documented API: load content, update settings, play, pause and destroy."
+        },
+        {
+          "id": "AC-003",
+          "given": "a running display",
+          "when": "pause is called, then play, then destroy",
+          "then": "after pause no dotMatrixTick frames are scheduled and the canvas pixels are unchanged over 1s. After play, elapsed resumes from the paused value (within one frame). After destroy no frames are scheduled, the IntersectionObserver is disconnected, every listener it added is removed, and later calls to any method neither throw nor schedule frames"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-002",
+          "acceptanceIds": [
+            "AC-002",
+            "AC-003"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/api.spec.ts loads a fixture page containing only a canvas, counts requestAnimationFrame callbacks named dotMatrixTick, wraps addEventListener and removeEventListener and IntersectionObserver, reads charactersAt(ms), and samples getImageData at cell centres."
+        }
+      ]
+    },
+    {
+      "id": "FR-003",
+      "statement": "Every public export of @fieldcraft-labs/dot-matrix is documented in its README with a usage example.",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "A small, documented API: load content, update settings, play, pause and destroy."
+      },
+      "acceptance": [
+        {
+          "id": "AC-004",
+          "given": "the built package's type declarations",
+          "when": "its exported names are compared with packages/dot-matrix/README.md",
+          "then": "every exported name appears in the README's API section. The README's quick-start code block type-checks against the package when extracted to a file"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-003",
+          "acceptanceIds": [
+            "AC-004"
+          ],
+          "layer": "static",
+          "method": "checks/api-docs.mjs lists exports from dist/index.d.ts using the TypeScript compiler API, checks each against the README's API section, extracts the first ts code block and runs tsc --noEmit on it."
+        }
+      ]
+    },
+    {
+      "id": "FR-004",
+      "statement": "The dot-matrix core is framework-independent and draws only on the canvas it is given, with no casing, CSS, images or Datum content.",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Someone should be able to use the dot display inside their own design without importing Datum’s glass housing, logo or site styling. Keep those as showcase examples."
+      },
+      "acceptance": [
+        {
+          "id": "AC-005",
+          "given": "the package source and its packed tarball",
+          "when": "they are inspected",
+          "then": "the tarball contains no .css, .png, .webp, .jpg or .svg files. The source imports no framework and calls no querySelector, querySelectorAll, getElementById or createElement other than for offscreen canvases. The strings 'datum', 'WHAT ARE YOU MAKING' and 'IDEAS INTO MATTER' (case-insensitive) do not appear in dist/"
+        },
+        {
+          "id": "AC-006",
+          "given": "a page whose body holds only one canvas element styled by the page itself",
+          "when": "a display is created on it with default options",
+          "then": "it renders lit dots on the canvas, adds no elements, classes or styles to the document, and the canvas's CSS size is whatever the page set"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-004",
+          "acceptanceIds": [
+            "AC-005"
+          ],
+          "layer": "static",
+          "method": "checks/boundary.mjs lists the npm pack tarball, scans packages/dot-matrix/src for import specifiers and DOM query calls, and greps dist/ for the Datum strings."
+        },
+        {
+          "id": "V-005",
+          "acceptanceIds": [
+            "AC-006"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/bare.spec.ts snapshots document.documentElement.outerHTML and the canvas's computed width and height before and after createDotMatrix, and samples lit cell centres."
+        }
+      ]
+    },
+    {
+      "id": "FR-005",
+      "statement": "The display keeps fixed emitters: dot centres never move, each dot is strictly on or off, characters scramble through discrete glyphs then settle left to right, and only newly extinguished dots leave a short stationary afterglow.",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Dot Matrix\tFixed pixel grid, bitmap characters, scramble transitions and stationary afterglow"
+      },
+      "acceptance": [
+        {
+          "id": "AC-007",
+          "given": "a display with three messages of different lengths, driven by render(ms) at 1000/30ms steps through a hold and a change",
+          "when": "its grid, mask and characters are read at hold midpoints and every 5ms through the change",
+          "then": "grid dot coordinates are identical across all messages and through the change. Every mask entry is 0 or 1. Each changing slot shows at least two intermediate glyphs that are neither source nor target. Character updates occur at intervals of scrambleMs ±15ms. The time each slot settles on its target never decreases from left to right"
+        },
+        {
+          "id": "AC-008",
+          "given": "the same display driven through the change",
+          "when": "its residual history is read after each render(ms)",
+          "then": "every residual entry marks only addresses that were lit in the previous signal and are unlit in the current one. No residual address is lit in the current signal. Entries older than 420ms are gone. At most five entries exist. With trail set to 0, no entries are created"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-006",
+          "acceptanceIds": [
+            "AC-007",
+            "AC-008"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/grid.spec.ts drives a display's render(ms) in Chromium and reads its exposed diagnostic state (grid, mask, history, charactersAt), as Datum-Works BUILD-006 checks/pages.mjs did."
+        }
+      ]
+    },
+    {
+      "id": "FR-006",
+      "statement": "With the mint preset and Datum's messages, the package draws the same frames as the Datum-Works v3 renderer.",
+      "priority": "should",
+      "component": "checks",
+      "origin": {
+        "kind": "assumption",
+        "id": "A-008"
+      },
+      "acceptance": [
+        {
+          "id": "AC-009",
+          "given": "the package display and Datum-Works src/components/dot-matrix.ts at commit 9dcf5eb, read from a local Datum-Works checkout, each on its own canvas in one Chromium page with the same messages and single- and two-line layouts",
+          "when": "both are driven by render(ms) from 0 to 12s at 1000/30ms steps",
+          "then": "every frame's premultiplied mean pixel difference is at most 1/255 and the maximum per-pixel difference at most 8/255"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-007",
+          "acceptanceIds": [
+            "AC-009"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/parity.spec.ts takes the Datum-Works path from the DATUM_WORKS env var, checks out 9dcf5eb's dot-matrix.ts into a temp directory, bundles it with esbuild into the test page, and diffs the canvases frame by frame. Skips with a clear message when DATUM_WORKS is unset; the assessment must cite a run with it set."
+        }
+      ]
+    },
+    {
+      "id": "FR-007",
+      "statement": "Messages accept lowercase and caller-supplied 5x7 glyphs within configurable limits. Invalid content is rejected with a typed error and leaves the current display unchanged.",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "assumption",
+        "id": "A-003"
+      },
+      "acceptance": [
+        {
+          "id": "AC-010",
+          "given": "a display showing ['HELLO']",
+          "when": "load is called with ['hello'], then with ['A→B'] after a glyph for '→' has been supplied through options.glyphs",
+          "then": "'hello' displays the same mask as 'HELLO', and '→' displays the supplied bitmap"
+        },
+        {
+          "id": "AC-011",
+          "given": "a display showing ['HELLO'] and a recorded canvas frame",
+          "when": "load is called with an unsupported character ('€'), with five lines, with a 65-character line, or with seventeen messages, and update is called with a non-finite number",
+          "then": "each call throws a DotMatrixError whose message names the problem (for '€' it names the character). The display's characters and canvas pixels are unchanged and it keeps running"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-008",
+          "acceptanceIds": [
+            "AC-010",
+            "AC-011"
+          ],
+          "layer": "unit",
+          "method": "checks/unit/content.test.ts runs Vitest with a canvas-capable DOM (happy-dom plus @napi-rs/canvas, or Vitest browser mode in Chromium) and compares masks, error types and messages, and pixel buffers before and after."
+        }
+      ]
+    },
+    {
+      "id": "FR-008",
+      "statement": "Presets are versioned JSON that the playground can export and the engine reloads to the same settings and the same frame. Wrong kinds or versions are rejected without changing the display.",
+      "priority": "must",
+      "component": "dot-matrix",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Versioned presets that the playground can export and either engine can reliably reload."
+      },
+      "acceptance": [
+        {
+          "id": "AC-012",
+          "given": "a display whose settings were changed from a built-in preset",
+          "when": "toPreset() is serialised with JSON.stringify, parsed, and passed to loadPreset() on a new display with the same messages",
+          "then": "the result has kind 'dot-matrix' and version 1. getSettings() on both displays is deep-equal. render(ms) at 0, 2000 and 6000ms gives identical pixels on both canvases"
+        },
+        {
+          "id": "AC-013",
+          "given": "a running display",
+          "when": "loadPreset() receives kind 'phosphor', version 2, a non-object, or a settings value outside its range",
+          "then": "the first three throw a DotMatrixError naming the field and leave settings unchanged. The out-of-range value is clamped to its bound and reported in the returned warnings"
+        },
+        {
+          "id": "AC-014",
+          "given": "the built-in presets mint, amber, red and white",
+          "when": "each is loaded",
+          "then": "each produces a visibly different core colour at lit cell centres. Mint's settings equal Datum-Works dot-matrix.ts defaults at 9dcf5eb (colour, glow, brightness, flicker, aberration, glowStrength, pixelVariation, holdMs, transitionMs, scrambleMs, trail, maxFps)"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-009",
+          "acceptanceIds": [
+            "AC-012",
+            "AC-013",
+            "AC-014"
+          ],
+          "layer": "unit",
+          "method": "checks/unit/presets.test.ts does the round-trip, rejection and clamping cases and compares mint against values copied into the test from Datum-Works 9dcf5eb, with the source line cited in a comment."
+        }
+      ]
+    },
+    {
+      "id": "FR-009",
+      "statement": "The display stops when unseen, hidden or paused, resumes without jumping, and shows a settled still with no frames under reduced motion, through utilities shared from packages/shared.",
+      "priority": "must",
+      "component": "shared",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Share small utilities for timing, visibility and reduced motion where useful, without forcing a common rendering engine."
+      },
+      "acceptance": [
+        {
+          "id": "AC-015",
+          "given": "the playground's default example at 1440x900 with dotMatrixTick frames counted",
+          "when": "the display is scrolled out of view, the tab is hidden, and it is explicitly paused, each followed by a return",
+          "then": "no frames are scheduled while offscreen, hidden or paused. Frames stop within 100ms of each. The explicit pause survives scrolling back into view. On each return, elapsed resumes from its stopped value within one frame"
+        },
+        {
+          "id": "AC-016",
+          "given": "prefers-reduced-motion: reduce emulated before load, then toggled off and on",
+          "when": "the example is shown",
+          "then": "with reduced motion no frames are scheduled and the canvas shows the first message fully settled (cell test). Turning reduced motion off starts playback. Passing respectReducedMotion: false animates regardless"
+        },
+        {
+          "id": "AC-017",
+          "given": "packages/shared and packages/dot-matrix sources",
+          "when": "they are inspected",
+          "then": "the frame cap, visibility gating and reduced-motion watching are implemented once in packages/shared and imported by dot-matrix. packages/shared has no rendering code (no canvas or WebGL calls)"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-010",
+          "acceptanceIds": [
+            "AC-015",
+            "AC-016"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/lifecycle.spec.ts uses Playwright scrolling, page.emulateMedia for reduced motion, and a visibilityState override with a dispatched visibilitychange event. It counts dotMatrixTick frames and reads elapsed."
+        },
+        {
+          "id": "V-011",
+          "acceptanceIds": [
+            "AC-017"
+          ],
+          "layer": "static",
+          "method": "checks/boundary.mjs greps packages/shared/src for getContext, CanvasRenderingContext2D and WebGL, and confirms dot-matrix imports the shared modules instead of defining matchMedia, IntersectionObserver or visibilitychange handling itself."
+        }
+      ]
+    },
+    {
+      "id": "FR-010",
+      "statement": "The playground's default example meets the Datum-Works dot-matrix performance bar.",
+      "priority": "must",
+      "component": "checks",
+      "origin": {
+        "kind": "assumption",
+        "id": "A-006"
+      },
+      "acceptance": [
+        {
+          "id": "AC-018",
+          "given": "the built playground's default example in view in Chromium, measured over 5s spanning a hold and a change, at CPU throttling x1 and x4",
+          "when": "renders per second, page frames per second and long tasks are recorded",
+          "then": "renders are 25-31 per second, the page runs at least 55fps at x1 and 50fps at x4, and no long task exceeds 50ms"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-012",
+          "acceptanceIds": [
+            "AC-018"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/perf.spec.ts uses a CDP Emulation.setCPUThrottlingRate, a PerformanceObserver for longtask, a requestAnimationFrame counter, and the display's render counter, as Datum-Works BUILD-006 checks/perf.mjs did."
+        }
+      ]
+    },
+    {
+      "id": "FR-011",
+      "statement": "The playground has a labelled live control for every setting and message, and changes apply to the running display without a reload.",
+      "priority": "must",
+      "component": "playground",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Playground\tLive controls, examples, preset saving and configuration export"
+      },
+      "acceptance": [
+        {
+          "id": "AC-019",
+          "given": "the playground",
+          "when": "each setting control and the message editor are changed by keyboard only",
+          "then": "every key returned by getSettings() has exactly one control with an accessible name. Each change shows in getSettings() and on the canvas within 100ms without a page navigation. An invalid message shows the DotMatrixError text next to the editor, and the display keeps its previous content"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-013",
+          "acceptanceIds": [
+            "AC-019"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/playground.spec.ts enumerates getSettings() keys, finds controls with getByRole and labels, drives them with keyboard input, and checks getSettings(), canvas pixels, navigation events and the error region."
+        }
+      ]
+    },
+    {
+      "id": "FR-012",
+      "statement": "The playground saves named presets, exports the current configuration as a preset JSON file or text, and imports one back.",
+      "priority": "must",
+      "component": "playground",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Versioned presets that the playground can export and either engine can reliably reload."
+      },
+      "acceptance": [
+        {
+          "id": "AC-020",
+          "given": "the playground with settings and messages changed from the default",
+          "when": "the configuration is saved under a name, the page is reloaded, the saved preset is selected, then exported to a file, the playground is reset, and the file is imported",
+          "then": "after the reload the saved preset restores the same getSettings() and messages. The exported file parses as { kind: 'dot-matrix', version: 1, ... } and loads in the package's loadPreset() outside the playground. Importing it restores the same settings and messages. Importing a malformed file shows an error and changes nothing"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-014",
+          "acceptanceIds": [
+            "AC-020"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/playground.spec.ts uses Playwright download and setInputFiles, reloads the page, compares getSettings(), and passes the downloaded JSON to loadPreset() on a bare fixture page."
+        }
+      ]
+    },
+    {
+      "id": "FR-013",
+      "statement": "The playground includes at least two examples with content that isn't Datum's, one of them inside a neutral casing authored in this repository.",
+      "priority": "must",
+      "component": "playground",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "Examples using content beyond Datum, plus lifecycle and performance checks."
+      },
+      "acceptance": [
+        {
+          "id": "AC-021",
+          "given": "the built playground",
+          "when": "its examples are listed and opened",
+          "then": "at least two examples render with messages that contain no Datum wordmark or slogan. At least one sits inside a casing drawn with CSS or inline SVG authored in playground/, with no raster images. Each example's source is shown as copyable code that uses only the public package API"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-015",
+          "acceptanceIds": [
+            "AC-021"
+          ],
+          "layer": "e2e",
+          "method": "checks/e2e/examples.spec.ts opens each example, reads its messages, checks the casing for img and background-image raster URLs, and confirms the shown source imports only from @fieldcraft-labs/dot-matrix."
+        }
+      ]
+    },
+    {
+      "id": "FR-014",
+      "statement": "The repository has a clear MIT licence and an explicit artwork boundary, and contains no Datum artwork.",
+      "priority": "must",
+      "component": "repo",
+      "origin": {
+        "kind": "request",
+        "id": "REQ-001",
+        "quote": "A clear licence and explicit boundaries around included artwork."
+      },
+      "acceptance": [
+        {
+          "id": "AC-022",
+          "given": "the repository at the candidate head",
+          "when": "LICENSE, packages/dot-matrix/LICENSE, ARTWORK.md and the tracked files are inspected",
+          "then": "both LICENSE files are the MIT text naming Fieldcraft Labs. ARTWORK.md states that the repository includes no Datum or third-party brand artwork, that example casings are original to the repository under the same licence, and that the packages ship no artwork. No tracked file has the same SHA-256 as any file under Datum-Works public/brand/ or design/ at 9dcf5eb"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-016",
+          "acceptanceIds": [
+            "AC-022"
+          ],
+          "layer": "static",
+          "method": "checks/boundary.mjs compares LICENSE files with the SPDX MIT template, checks ARTWORK.md for the three statements, and hashes git ls-files against hashes of Datum-Works public/brand/ and design/ (from DATUM_WORKS, or a committed list of hashes only)."
+        }
+      ]
+    },
+    {
+      "id": "FR-015",
+      "statement": "Field Kit is installed and healthy in this repository, and one command runs all checks.",
+      "priority": "should",
+      "component": "repo",
+      "origin": {
+        "kind": "assumption",
+        "id": "A-001"
+      },
+      "acceptance": [
+        {
+          "id": "AC-023",
+          "given": "a clean checkout",
+          "when": "npm ci, npx field-kit doctor and npm run check are run",
+          "then": "doctor reports no problems. npm run check runs type checking, the unit tests, the static checks and the Playwright checks, and exits 0"
+        }
+      ],
+      "verification": [
+        {
+          "id": "V-017",
+          "acceptanceIds": [
+            "AC-023"
+          ],
+          "layer": "integration",
+          "method": "Run npx field-kit doctor and npm run check through field-kit verify on the clean candidate head."
+        }
+      ]
+    }
+  ]
+}

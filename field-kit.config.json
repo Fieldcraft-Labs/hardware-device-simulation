@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "project-config",
+  "project": {
+    "name": "Hardware Device Simulation"
+  },
+  "delivery": {
+    "directory": "delivery"
+  },
+  "components": [
+    {
+      "name": "repo",
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.base.json",
+        "LICENSE",
+        "README.md",
+        "ARTWORK.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".gitignore",
+        ".github/",
+        "field-kit.config.json",
+        ".field-kit/",
+        ".agents/",
+        ".claude/"
+      ]
+    },
+    {
+      "name": "shared",
+      "paths": [
+        "packages/shared/"
+      ]
+    },
+    {
+      "name": "dot-matrix",
+      "paths": [
+        "packages/dot-matrix/"
+      ]
+    },
+    {
+      "name": "phosphor",
+      "paths": [
+        "packages/phosphor/"
+      ]
+    },
+    {
+      "name": "playground",
+      "paths": [
+        "playground/"
+      ]
+    },
+    {
+      "name": "checks",
+      "paths": [
+        "checks/"
+      ]
+    }
+  ]
+}

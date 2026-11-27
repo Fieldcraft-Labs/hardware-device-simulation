@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "install-manifest",
+  "kit": {
+    "name": "@fieldcraft-labs/field-kit",
+    "version": "0.3.0"
+  },
+  "files": [
+    {
+      "path": ".agents/skills/field-kit-assess/agents/openai.yaml",
+      "source": "skills/field-kit-assess/agents/openai.yaml",
+      "sha256": "fea768c5eae3daa8f1cc5b5ad67d9230fe60b6c89db4f1dd71c3662dbe8059a7"
+    },
+    {
+      "path": ".agents/skills/field-kit-assess/SKILL.md",
+      "source": "skills/field-kit-assess/SKILL.md",
+      "sha256": "e67684608a11acbc63d42d5811b36039e7ddb4cd3636e0f4c71d626a922cdac0"
+    },
+    {
+      "path": ".agents/skills/field-kit-challenge/agents/openai.yaml",
+      "source": "skills/field-kit-challenge/agents/openai.yaml",
+      "sha256": "9cefcbb05b1bcea1dac5281e46d7647d17b64344140257bd298ce06f46310719"
+    },
+    {
+      "path": ".agents/skills/field-kit-challenge/SKILL.md",
+      "source": "skills/field-kit-challenge/SKILL.md",
+      "sha256": "95626d80b460a8c9f8ab2da1219a1a0a4194560421fce4e1410e3bf32b096a6c"
+    },
+    {
+      "path": ".agents/skills/field-kit-compile/agents/openai.yaml",
+      "source": "skills/field-kit-compile/agents/openai.yaml",
+      "sha256": "825990259d3e55a2d732f36e5721c41ad4adc74284f97827f484a6eb33a659d3"
+    },
+    {
+      "path": ".agents/skills/field-kit-compile/SKILL.md",
+      "source": "skills/field-kit-compile/SKILL.md",
+      "sha256": "cb50d3eb46adde1f2c4f141f805521c893023d485ad5d02e2c4115342f0faf76"
+    },
+    {
+      "path": ".agents/skills/field-kit-deliver/agents/openai.yaml",
+      "source": "skills/field-kit-deliver/agents/openai.yaml",
+      "sha256": "c13369161a780955bd6b3c63fa403725abdde4720358f3f081222c99b8fe762a"
+    },
+    {
+      "path": ".agents/skills/field-kit-deliver/SKILL.md",
+      "source": "skills/field-kit-deliver/SKILL.md",
+      "sha256": "5dc9225e2a18ed81a53056a527ed49d476a638cdcd2c620fc4b175df6f54505b"
+    },
+    {
+      "path": ".agents/skills/field-kit-deliver/templates/hand-back.md",
+      "source": "skills/field-kit-deliver/templates/hand-back.md",
+      "sha256": "0aa57e0a58c73c9e91d0bec01b29f14709d1772b453817cb2515efbc4efb5548"
+    },
+    {
+      "path": ".agents/skills/field-kit-deliver/templates/pull-request.md",
+      "source": "skills/field-kit-deliver/templates/pull-request.md",
+      "sha256": "e1187fb8eefafcdd6761b2ab09bdd495d3ea0673e1c7247cbc68fff8a37c850d"
+    },
+    {
+      "path": ".agents/skills/field-kit-deliver/templates/slice-plan.md",
+      "source": "skills/field-kit-deliver/templates/slice-plan.md",
+      "sha256": "ff6c983b59bf25241d8e2c5a358047490edaa6d0ecd33d43e16de3a8a0525e49"
+    },
+    {
+      "path": ".agents/skills/field-kit-elicit/agents/openai.yaml",
+      "source": "skills/field-kit-elicit/agents/openai.yaml",
+      "sha256": "042539954a9d843cd2f860645ae67aae34686a3afaeda225a61e27cf777fdad7"
+    },
+    {
+      "path": ".agents/skills/field-kit-elicit/SKILL.md",
+      "source": "skills/field-kit-elicit/SKILL.md",
+      "sha256": "89f4d76e9743d07fe1953aac827a00745f15506f8dc4718ca610076d383820ad"
+    },
+    {
+      "path": ".agents/skills/field-kit-elicit/templates/elicitation.md",
+      "source": "skills/field-kit-elicit/templates/elicitation.md",
+      "sha256": "285791fd54ae35f3fe602173bfb4e1d32b7af72709f1a69e7d2aa07ffb02110e"
+    },
+    {
+      "path": ".agents/skills/field-kit-workflow/agents/openai.yaml",
+      "source": "skills/field-kit-workflow/agents/openai.yaml",
+      "sha256": "7c6f2b2b3132364f3a4edd8e9a821e1a4eb46030bdda9633227fc75af2ac6864"
+    },
+    {
+      "path": ".agents/skills/field-kit-workflow/SKILL.md",
+      "source": "skills/field-kit-workflow/SKILL.md",
+      "sha256": "4248fb88b6965f003c286055f6b870e050b55f1067aa5e8ad745b382e6c3e72d"
+    },
+    {
+      "path": ".claude/skills/field-kit-assess/agents/openai.yaml",
+      "source": "skills/field-kit-assess/agents/openai.yaml",
+      "sha256": "fea768c5eae3daa8f1cc5b5ad67d9230fe60b6c89db4f1dd71c3662dbe8059a7"
+    },
+    {
+      "path": ".claude/skills/field-kit-assess/SKILL.md",
+      "source": "skills/field-kit-assess/SKILL.md",
+      "sha256": "e67684608a11acbc63d42d5811b36039e7ddb4cd3636e0f4c71d626a922cdac0"
+    },
+    {
+      "path": ".claude/skills/field-kit-challenge/agents/openai.yaml",
+      "source": "skills/field-kit-challenge/agents/openai.yaml",
+      "sha256": "9cefcbb05b1bcea1dac5281e46d7647d17b64344140257bd298ce06f46310719"
+    },
+    {
+      "path": ".claude/skills/field-kit-challenge/SKILL.md",
+      "source": "skills/field-kit-challenge/SKILL.md",
+      "sha256": "95626d80b460a8c9f8ab2da1219a1a0a4194560421fce4e1410e3bf32b096a6c"
+    },
+    {
+      "path": ".claude/skills/field-kit-compile/agents/openai.yaml",
+      "source": "skills/field-kit-compile/agents/openai.yaml",
+      "sha256": "825990259d3e55a2d732f36e5721c41ad4adc74284f97827f484a6eb33a659d3"
+    },
+    {
+      "path": ".claude/skills/field-kit-compile/SKILL.md",
+      "source": "skills/field-kit-compile/SKILL.md",
+      "sha256": "cb50d3eb46adde1f2c4f141f805521c893023d485ad5d02e2c4115342f0faf76"
+    },
+    {
+      "path": ".claude/skills/field-kit-deliver/agents/openai.yaml",
+      "source": "skills/field-kit-deliver/agents/openai.yaml",
+      "sha256": "c13369161a780955bd6b3c63fa403725abdde4720358f3f081222c99b8fe762a"
+    },
+    {
+      "path": ".claude/skills/field-kit-deliver/SKILL.md",
+      "source": "skills/field-kit-deliver/SKILL.md",
+      "sha256": "5dc9225e2a18ed81a53056a527ed49d476a638cdcd2c620fc4b175df6f54505b"
+    },
+    {
+      "path": ".claude/skills/field-kit-deliver/templates/hand-back.md",
+      "source": "skills/field-kit-deliver/templates/hand-back.md",
+      "sha256": "0aa57e0a58c73c9e91d0bec01b29f14709d1772b453817cb2515efbc4efb5548"
+    },
+    {
+      "path": ".claude/skills/field-kit-deliver/templates/pull-request.md",
+      "source": "skills/field-kit-deliver/templates/pull-request.md",
+      "sha256": "e1187fb8eefafcdd6761b2ab09bdd495d3ea0673e1c7247cbc68fff8a37c850d"
+    },
+    {
+      "path": ".claude/skills/field-kit-deliver/templates/slice-plan.md",
+      "source": "skills/field-kit-deliver/templates/slice-plan.md",
+      "sha256": "ff6c983b59bf25241d8e2c5a358047490edaa6d0ecd33d43e16de3a8a0525e49"
+    },
+    {
+      "path": ".claude/skills/field-kit-elicit/agents/openai.yaml",
+      "source": "skills/field-kit-elicit/agents/openai.yaml",
+      "sha256": "042539954a9d843cd2f860645ae67aae34686a3afaeda225a61e27cf777fdad7"
+    },
+    {
+      "path": ".claude/skills/field-kit-elicit/SKILL.md",
+      "source": "skills/field-kit-elicit/SKILL.md",
+      "sha256": "89f4d76e9743d07fe1953aac827a00745f15506f8dc4718ca610076d383820ad"
+    },
+    {
+      "path": ".claude/skills/field-kit-elicit/templates/elicitation.md",
+      "source": "skills/field-kit-elicit/templates/elicitation.md",
+      "sha256": "285791fd54ae35f3fe602173bfb4e1d32b7af72709f1a69e7d2aa07ffb02110e"
+    },
+    {
+      "path": ".claude/skills/field-kit-workflow/agents/openai.yaml",
+      "source": "skills/field-kit-workflow/agents/openai.yaml",
+      "sha256": "7c6f2b2b3132364f3a4edd8e9a821e1a4eb46030bdda9633227fc75af2ac6864"
+    },
+    {
+      "path": ".claude/skills/field-kit-workflow/SKILL.md",
+      "source": "skills/field-kit-workflow/SKILL.md",
+      "sha256": "4248fb88b6965f003c286055f6b870e050b55f1067aa5e8ad745b382e6c3e72d"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Field Kit workflow"
+  short_description: "Make what was asked for, and prove it"
+  default_prompt: "Use $field-kit-workflow to plan this work with Field Kit's request, specification and evidence process."
