@@ -1,0 +1,33 @@
+{
+  "name": "hardware-device-simulation",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/dot-matrix",
+    "playground"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @fieldcraft-labs/dot-matrix && npm run build -w playground",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:unit": "vitest run",
+    "test:static": "node checks/pack.mjs && node checks/api-docs.mjs && node checks/boundary.mjs",
+    "test:e2e": "playwright test",
+    "dev": "npm run dev -w playground",
+    "check": "npm run typecheck && npm run build && npm run test:unit && npm run test:static && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "^22.20.7",
+    "@vitest/browser-playwright": "4.1.12",
+    "esbuild": "0.28.2",
+    "playwright": "1.56.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}

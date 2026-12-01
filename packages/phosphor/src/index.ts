@@ -2,7 +2,7 @@
  * Signal display engine: public API.
  *
  *   const display = new SignalDisplay(canvas, { config: { preset: 'live' } });
- *   await display.setScene(datumScene());          // or any scene of layers
+ *   await display.setScene(myScene());             // any scene of layers
  *   display.pause(); display.play(); display.setConfig({ preset: 'sequence' });
  *   display.destroy();                             // on teardown
  *

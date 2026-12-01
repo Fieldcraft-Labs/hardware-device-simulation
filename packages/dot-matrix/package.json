@@ -1,0 +1,32 @@
+{
+  "name": "@fieldcraft-labs/dot-matrix",
+  "version": "0.1.0",
+  "description": "A hardware-style dot-matrix character display for the browser: fixed 5x7 emitters, scramble transitions and stationary afterglow on a canvas.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fieldcraft-Labs/hardware-device-simulation.git",
+    "directory": "packages/dot-matrix"
+  },
+  "keywords": ["dot-matrix", "canvas", "display", "led", "animation"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "devDependencies": {
+    "@fieldcraft-labs/shared": "0.0.0"
+  }
+}
