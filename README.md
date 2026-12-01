@@ -13,7 +13,20 @@ The two engines stay separate because their physical models differ. They share o
 
 Pre-release. Nothing is published yet.
 
-`packages/*/src` currently holds the renderers exactly as they were in the Datum Works site (commit `9dcf5eb`), as the starting point for extraction. They are not yet buildable packages. The first slice, Dot Matrix, is specified in [`delivery/extraction/build.json`](delivery/extraction/build.json); Phosphor follows.
+- `packages/dot-matrix`: `@fieldcraft-labs/dot-matrix` 0.1.0, ready to publish. See its [README](packages/dot-matrix/README.md).
+- `packages/shared`: internal timing, visibility and reduced-motion utilities, bundled into each package.
+- `packages/phosphor`: the phosphor renderer as it was in the Datum Works site, waiting to be extracted (next slice).
+- `playground`: live controls, preset save/export/import, and examples.
+
+## Develop
+
+```sh
+npm install
+npm run dev        # playground at http://localhost:5173
+npm run check      # type-check, build, unit, static and browser checks
+```
+
+The browser checks need Playwright's Chromium (`npx playwright install chromium`). The Datum parity check runs only when `DATUM_WORKS` points to a Datum Works checkout; otherwise it is skipped.
 
 ## Licence
 

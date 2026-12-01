@@ -1,0 +1,10 @@
+{
+  "name": "@fieldcraft-labs/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Internal timing, visibility and reduced-motion utilities. Bundled into each published package; never published itself.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

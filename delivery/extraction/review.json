@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "review",
+  "id": "REV-003",
+  "build": {
+    "id": "BUILD-001",
+    "revision": 4,
+    "sha256": "c5d1666ce5aaca4a25bb55ac3d5fc805b9d38a20274fe7b54919577c6603178d"
+  },
+  "reviewer": "Separate agent context of the same model (Claude Opus 5.5) as the packet's author, run as the Field Kit challenge step. Not independent proof; recorded, not authenticated.",
+  "summary": "Third, targeted pass, superseding REV-002 (pinned to r3). It covers F-010 and the r4 edits only: constraint 4, the new phosphor scope line and component, AC-022, V-016 and A-008. F-001 to F-009 stay resolved; their bytes are unchanged apart from these edits. F-010 is resolved. The case-insensitive 'datum' rule now covers only tracked files under packages/ and playground/, so it no longer catches ARTWORK.md, README.md or AGENTS.md. The slogan rule stays repo-wide outside delivery/ and checks/. At the current head the only 'datum' hit under packages/ outside the dot-matrix renderer (which is being replaced) is the doc comment in packages/phosphor/src/index.ts, and the new scope line brings exactly that removal in. 'phosphor' is a declared component in field-kit.config.json. Constraint 4 now names the copied dot-matrix renderer, not all Datum renderer code, so the Phosphor sources are no longer swept in. A-008 now references D-007. No new blocking or material issue was found. One minor wording overlap: the non-goal 'The Phosphor package or any change to the Datum-Works signal-display engine' sits beside the scope line that edits one Phosphor comment. The scope line names the exception explicitly, so this is not raised as a finding. Earlier findings F-001 to F-009 were resolved in r3 (see REV-002).",
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "blocker",
+      "requirementIds": [
+        "FR-002"
+      ],
+      "issue": "AC-002 requires lit cell centres to match 'the amber core colour (within 8/255 per channel)'. In the renderer the centre pixel is not the core colour: it is the core (alpha 0.9) screen-composited with two glow halos, red/blue aberration discs offset by only 0.8px (which cover the centre), a #e5ffe9 highlight at 0.38, then drawn at brightness x exposure x shimmer x entrance with per-dot gain down to 1 - pixelVariation (0.78 for mint). The mint centre will not read as #BCEED6 within 8/255, nor amber as its core. Changing the treatment to make it pass would break AC-009 parity and AC-014's mint = Datum defaults. Why it matters: the quoted 'update settings' criterion would fail against a correct implementation, or invite a weakened reading at assessment.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: AC-002 compares lit centres with a separate amber display rendered at the same ms (within 8/255) and requires a difference from the mint render; A-009 gives load's semantics so 'stepped past the transition' is defined.",
+      "decisionId": null
+    },
+    {
+      "id": "F-002",
+      "severity": "blocker",
+      "requirementIds": [
+        "FR-014",
+        "FR-006"
+      ],
+      "issue": "Constraint 4 says no Datum wordmark or slogan is committed to this repository, and A-008 says the Datum renderer and messages are 'never committed here'. Commit 77dc3d7, already pushed to the public origin/main (gh reports visibility PUBLIC), adds packages/dot-matrix/src/dot-matrix.ts unchanged from Datum-Works 9dcf5eb, whose defaults contain 'WHAT ARE YOU MAKING?', 'IDEAS INTO MATTER' and \"LET'S MAKE IT REAL\"; packages/phosphor/src/index.ts also references datumScene. The constraint cannot be met as written without rewriting public history, and AC-022 only checks the candidate head against brand/design file hashes, so the gate could pass while the constraint is violated. AC-022 also has no slogan grep over tracked files (AC-005 greps only dist/). This needs owner input.",
+      "status": "resolved",
+      "resolution": "Resolved by owner decision D-007 (keep 77dc3d7 in history; slogans already public on the Datum site; clean the head), constraint 4 reworded to the head, and AC-022/V-016 extended to grep tracked files at the head. The grep's scope introduces a new problem, recorded separately as F-010.",
+      "decisionId": null
+    },
+    {
+      "id": "F-003",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-005"
+      ],
+      "issue": "AC-007 says 'Character updates occur at intervals of scrambleMs ±15ms'. In charactersAt the slot's first change (source to first scramble glyph) and its last (to target, at finish = 0.52 + position x 0.4 of transitionMs) are not aligned to scramble steps, so those intervals fall anywhere in 0..scrambleMs. Aligning them would change frames and break AC-009. Datum-Works BUILD-006 pages.mjs passed this wording only by measuring intervals between intermediate glyphs. The given also does not fix settings: at transitionMs 600 and scrambleMs 180 the first slot gets about two scramble steps, so 'at least two intermediate glyphs' can fail.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: AC-007 pins mint timing, applies to changing slots, and measures intervals between consecutive intermediate glyphs only.",
+      "decisionId": null
+    },
+    {
+      "id": "F-004",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-005"
+      ],
+      "issue": "AC-008 says every residual entry marks only addresses lit in 'the previous signal' and unlit in the current one. During a scramble the signal changes every ~90ms while entries live up to 420ms, so older entries hold addresses lit in the signal before their own creation, not necessarily in the signal immediately before the current one. Read literally, the check fails on the unchanged renderer. Datum's pages.mjs checked only the newest entry at the render that created it.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: AC-008 checks each entry against 'the signal just replaced' at creation, and residual addresses against the current signal at every later step.",
+      "decisionId": null
+    },
+    {
+      "id": "F-005",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-008",
+        "FR-011",
+        "FR-012"
+      ],
+      "issue": "Whether a preset carries messages is inconsistent. A-005 defines { kind, version, settings }, and AC-012 reloads onto 'a new display with the same messages' (so messages are not in the preset), but AC-020 requires the exported file to restore 'the same settings and messages'. AC-019 requires a control for every key of getSettings(), but nothing says whether glyphs, limits, respectReducedMotion or messages are settings, options or content.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: A-009 lists the twelve settings keys and defines the preset as { kind, version, settings, messages? }. AC-012 now carries messages and exactly twelve keys, consistent with AC-019 and AC-020.",
+      "decisionId": null
+    },
+    {
+      "id": "F-006",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-002"
+      ],
+      "issue": "load(content) behaviour is not specified. AC-002 expects 'after the transition' GOODBYE is held, but in the current renderer a single-message display never changes (phase() returns changing: false), and layout() resets history, mask and canvas size. Whether load scrambles from the current content, restarts at elapsed 0 with the entrance, or swaps at the next cycle is left to the implementer, and AC-011's 'characters and pixels unchanged' depends on it.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: A-009 defines load as scrambling from the characters on screen to the new first message, then cycling. A single message holds, and under reduced motion load switches straight to the settled message.",
+      "decisionId": null
+    },
+    {
+      "id": "F-007",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-002"
+      ],
+      "issue": "AC-003 requires that after destroy 'later calls to any method neither throw nor schedule frames'. In the existing code render(), charactersAt() and replay() under reduced motion throw after destroy (frames is emptied). 'Any method' also covers load/update/loadPreset with invalid input, which AC-011/AC-013 otherwise require to throw, and getters such as getSettings/toPreset, whose return after destroy is undefined.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: A-009 and AC-003 make every post-destroy call a silent no-op (no throw, no frames, no canvas change), with destroyed true and getters returning last values.",
+      "decisionId": null
+    },
+    {
+      "id": "F-008",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-005",
+        "FR-006",
+        "FR-008"
+      ],
+      "issue": "The render(ms)-driven checks (AC-007, AC-008, AC-009, AC-012) do not say the displays' own loops are stopped. A running loop calls render(elapsed) between test calls, which overwrites the canvas and resets history (render with ms < lastRenderMs clears it), so pixel and residual results become nondeterministic. Datum's checks called pause() first. For AC-009, the Datum renderer needs a root element containing the canvas and picks its two-line layout from matchMedia('(max-width: 600px)'), so single- and two-line layouts cannot both run 'in one Chromium page' at one viewport.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: AC-002, AC-007, AC-008, AC-009 and AC-012 and A-009 pause the display loops before render(ms) is driven. AC-009 mounts Datum's renderer in a wrapper with a canvas and uses one page per layout (1440x900 and 390x844).",
+      "decisionId": null
+    },
+    {
+      "id": "F-009",
+      "severity": "advisory",
+      "requirementIds": [
+        "FR-007",
+        "FR-008"
+      ],
+      "issue": "V-008 and V-009 allow 'happy-dom plus @napi-rs/canvas, or Vitest browser mode'. happy-dom has no 2D canvas, and the renderer creates its offscreen surfaces with document.createElement('canvas') and draws them into each other, so the first option needs invasive patching. It would also measure Skia pixels rather than Chromium's, unlike the e2e checks. AC-011's 'keeps running' also needs a real requestAnimationFrame.",
+      "status": "resolved",
+      "resolution": "Resolved in r3: V-008 and V-009 name Vitest browser mode on Chromium with the Playwright provider.",
+      "decisionId": null
+    },
+    {
+      "id": "F-010",
+      "severity": "blocker",
+      "requirementIds": [
+        "FR-014"
+      ],
+      "issue": "Introduced by the r3 rewording. AC-022 now requires that no tracked file outside delivery/ and checks/ contains 'datum' (case-insensitive), but the same AC requires ARTWORK.md (tracked, at the root) to state that the repository includes no Datum brand artwork, so the AC cannot pass as written. At the current head the grep also hits README.md ('Datum Works', including the licence note), AGENTS.md ('Never commit Datum Works ... artwork') and packages/phosphor/src/index.ts ('datumScene'). Phosphor is a non-goal of this slice. Likewise constraint 4's 'no ... Datum renderer code remains anywhere in packages/' covers packages/phosphor/src, which is the Datum signal-display engine copied unchanged and is left for SLICE-2.",
+      "status": "resolved",
+      "resolution": "Resolved in r4: AC-022 and V-016 limit the 'datum' search to tracked files under packages/ and playground/ and keep the slogan search outside delivery/ and checks/. Constraint 4 is scoped the same way and names the copied dot-matrix renderer only. A scope line and the 'phosphor' component bring in removal of the datumScene comment in packages/phosphor/src/index.ts. Verified against git ls-files at the current head: the only 'datum' matches under packages/ and playground/ are that comment and packages/dot-matrix/src/dot-matrix.ts, which this slice replaces. ARTWORK.md, README.md and AGENTS.md are outside the 'datum' rule.",
+      "decisionId": null
+    }
+  ]
+}

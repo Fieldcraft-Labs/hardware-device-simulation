@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Dot Matrix playground</title>
+		<link rel="stylesheet" href="./src/style.css" />
+	</head>
+	<body>
+		<header class="top">
+			<h1>Dot Matrix playground</h1>
+			<nav aria-label="Pages">
+				<a href="./index.html" aria-current="page">Playground</a>
+				<a href="./examples.html">Examples</a>
+				<a href="https://github.com/Fieldcraft-Labs/hardware-device-simulation">Source</a>
+			</nav>
+		</header>
+		<main class="layout">
+			<section class="stage" aria-label="Display">
+				<div class="screen"><canvas id="display" aria-hidden="true"></canvas></div>
+				<p class="sr-only" aria-live="polite" id="display-text"></p>
+				<div class="transport">
+					<button type="button" id="toggle">Pause</button>
+					<button type="button" id="replay">Replay</button>
+				</div>
+			</section>
+
+			<section class="panel" aria-labelledby="content-heading">
+				<h2 id="content-heading">Messages</h2>
+				<label for="messages">One message per line. Split a message across display lines with <kbd>/</kbd>.</label>
+				<textarea id="messages" rows="4" spellcheck="false" aria-describedby="message-error"></textarea>
+				<p class="error" id="message-error" role="alert"></p>
+			</section>
+
+			<section class="panel" aria-labelledby="settings-heading">
+				<h2 id="settings-heading">Settings</h2>
+				<div id="settings" class="settings"></div>
+			</section>
+
+			<section class="panel" aria-labelledby="presets-heading">
+				<h2 id="presets-heading">Presets</h2>
+				<div class="row">
+					<label for="preset-select">Load preset</label>
+					<select id="preset-select"></select>
+				</div>
+				<div class="row">
+					<label for="preset-name">Save current as</label>
+					<input id="preset-name" type="text" autocomplete="off" />
+					<button type="button" id="preset-save">Save</button>
+				</div>
+				<div class="row">
+					<button type="button" id="export-file">Export JSON file</button>
+					<button type="button" id="export-copy">Copy JSON</button>
+				</div>
+				<div class="row">
+					<label for="import-file">Import JSON file</label>
+					<input id="import-file" type="file" accept="application/json,.json" />
+				</div>
+				<button type="button" id="reset">Reset to default</button>
+				<p class="status" id="preset-status" role="status"></p>
+				<p class="error" id="preset-error" role="alert"></p>
+			</section>
+		</main>
+		<script type="module" src="./src/main.ts"></script>
+	</body>
+</html>

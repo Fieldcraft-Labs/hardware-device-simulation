@@ -2,14 +2,15 @@
   "schemaVersion": "1.0",
   "kind": "build",
   "id": "BUILD-001",
-  "revision": 1,
+  "revision": 4,
   "intent": "A front-end developer can install @fieldcraft-labs/dot-matrix, put the dot-matrix display into their own design on a plain canvas, set its messages and look through a small documented API, and save and reload that look as a versioned preset. A playground shows it working with live controls, preset export and examples that aren't Datum's.",
   "scope": [
     "Set up the npm workspace with LICENSE (MIT), README, ARTWORK.md, Field Kit and component paths.",
     "Create packages/shared: frame-cap timing, visibility (offscreen and hidden tab) and reduced-motion utilities. It is private and bundled into each published package.",
     "Create packages/dot-matrix (@fieldcraft-labs/dot-matrix 0.1.0): the Datum-Works v3 dot-matrix renderer extracted and generalised behind createDotMatrix(canvas, options) with load, update, play, pause, destroy, replay and render. It has a 5x7 glyph set that callers can extend, versioned presets, typed errors, ESM output with type declarations, and is ready to publish.",
     "Create playground/ (Vite): live controls for every setting, message editing, preset save, export and import, and at least two examples with content that isn't Datum's. One example sits inside a neutral casing authored in this repo.",
-    "Create checks/: Vitest unit tests and Playwright (Chromium) checks for the API, presets, fixed-grid behaviour, lifecycle, performance, the package contents and the artwork boundary."
+    "Create checks/: Vitest unit tests and Playwright (Chromium) checks for the API, presets, fixed-grid behaviour, lifecycle, performance, the package contents and the artwork boundary.",
+    "Phosphor: only remove the Datum reference from the doc comment in packages/phosphor/src/index.ts (D-007). Its extraction is the next slice."
   ],
   "nonGoals": [
     "The Phosphor package or any change to the Datum-Works signal-display engine (next slice).",
@@ -24,13 +25,14 @@
     "shared",
     "dot-matrix",
     "playground",
-    "checks"
+    "checks",
+    "phosphor"
   ],
   "constraints": [
     "@fieldcraft-labs/dot-matrix has no runtime dependencies and no peer dependencies. Shared utilities are bundled into it at build time.",
     "The package makes no network requests and touches no DOM outside the canvas it is given, apart from document visibility, IntersectionObserver on that canvas, and the prefers-reduced-motion media query.",
     "Rendering stays on cached Canvas 2D sprite layers, as in the Datum-Works v3 renderer: no blur filters and no pixel readback during playback.",
-    "Nothing from Datum-Works public/brand/ or design/, and no Datum wordmark or slogan, is committed to this repository.",
+    "No Datum brand artwork files (anything under Datum-Works public/brand/ or design/) are committed. At the head after this slice, nothing under packages/ or playground/ contains 'datum' (any case) or a Datum slogan, and the copied Datum dot-matrix renderer has been replaced by the package source (D-007). The parity check reads the Datum renderer from a local Datum-Works checkout at run time.",
     "Work happens on a branch and lands by pull request. Nothing is published to npm."
   ],
   "request": {
@@ -68,9 +70,27 @@
       "text": "Accept elicitation assumptions A-1 to A-7 as written in delivery/extraction/elicitation.md.",
       "authority": "owner",
       "record": "Owner message in the Claude Code session, 2026-11-25: \"assumptions are fine, write the spec.\""
+    },
+    {
+      "id": "D-006",
+      "text": "Approve BUILD-001 as written, including the parity check (A-008, FR-006). Start building.",
+      "authority": "owner",
+      "record": "Owner message in the Claude Code session, 2026-12-02: \"approved, include the parity check, start building.\""
+    },
+    {
+      "id": "D-007",
+      "text": "Review finding F-002: keep import commit 77dc3d7 in the public history (no rewrite). The slogans are already public on the Datum Works site. The extraction removes every Datum string and the Datum renderer from packages/ and playground/ at the head, and AC-022 enforces it.",
+      "authority": "owner",
+      "record": "Owner answer, AskUserQuestion in the Claude Code session, 2026-12-02. (F-002: \"Keep history, clean the head\")"
+    },
+    {
+      "id": "D-008",
+      "text": "Accept A-009 (the clarifications from review REV-001) and proceed with revision 3.",
+      "authority": "owner",
+      "record": "Owner answer, AskUserQuestion in the Claude Code session, 2026-12-02. (A-009: \"Accept A-009\")"
     }
   ],
-  "approvalDecisionId": null,
+  "approvalDecisionId": "D-006",
   "assumptions": [
     {
       "id": "A-001",
@@ -116,9 +136,15 @@
     },
     {
       "id": "A-008",
-      "text": "The extraction keeps Datum's treatment: with the mint preset and Datum's three messages, the package draws the same frames as Datum-Works src/components/dot-matrix.ts at commit 9dcf5eb. This makes the later Datum-Works switch (D-003) a drop-in. The Datum renderer and messages are used only inside the parity check, read from a local Datum-Works checkout, and never committed here.",
-      "status": "open",
-      "decisionId": null
+      "text": "The extraction keeps Datum's treatment: with the mint preset and Datum's three messages, the package draws the same frames as Datum-Works src/components/dot-matrix.ts at commit 9dcf5eb. This makes the later Datum-Works switch (D-003) a drop-in. The Datum renderer and messages are used only inside the parity check, read from a local Datum-Works checkout, and not committed here beyond import commit 77dc3d7, which D-007 keeps in history.",
+      "status": "accepted",
+      "decisionId": "D-006"
+    },
+    {
+      "id": "A-009",
+      "text": "Clarifications from review REV-001 (F-001, F-003 to F-009). Settings are exactly color, glow, brightness, flicker, aberration, glowStrength, pixelVariation, holdMs, transitionMs, scrambleMs, trail and maxFps. A preset is { kind: 'dot-matrix', version: 1, settings, messages? }; built-in presets carry no messages, and loadPreset applies messages only when present. load(messages) scrambles from the characters on screen to the new first message using the normal transition, then cycles the new messages; a single message holds; under reduced motion it switches straight to the settled message. After destroy() every method is a silent no-op, destroyed reads true, and getters return their last values. Checks that drive render(ms) pause the display's own loop first. Unit-layer checks run in Vitest browser mode on Chromium.",
+      "status": "accepted",
+      "decisionId": "D-008"
     }
   ],
   "unknowns": [
@@ -184,16 +210,16 @@
       "acceptance": [
         {
           "id": "AC-002",
-          "given": "a display created on a bare canvas in Chromium with the messages ['HELLO'] and the mint preset, in view",
-          "when": "load is called with ['GOODBYE'], then update is called with the amber preset's colours",
-          "then": "after the transition the held characters spell GOODBYE, and lit cell centres change from the mint core colour to the amber core colour (within 8/255 per channel) without the canvas element being replaced",
+          "given": "a display created on a bare canvas in Chromium with the messages ['HELLO'] and the mint preset, in view, and its loop paused for stepping",
+          "when": "load is called with ['GOODBYE'] and the display is stepped past the transition, then update is called with the amber preset's settings and render(ms) is called",
+          "then": "the held characters spell GOODBYE. Lit cell centres match a separate display created with the amber preset and the same messages rendered at the same ms (within 8/255 per channel), and differ from a mint render at that ms by more than 16/255 in at least one channel at most lit centres. The canvas element is the same element throughout",
           "quote": "A small, documented API: load content, update settings, play, pause and destroy."
         },
         {
           "id": "AC-003",
           "given": "a running display",
           "when": "pause is called, then play, then destroy",
-          "then": "after pause no dotMatrixTick frames are scheduled and the canvas pixels are unchanged over 1s. After play, elapsed resumes from the paused value (within one frame). After destroy no frames are scheduled, the IntersectionObserver is disconnected, every listener it added is removed, and later calls to any method neither throw nor schedule frames"
+          "then": "after pause no dotMatrixTick frames are scheduled and the canvas pixels are unchanged over 1s. After play, elapsed resumes from the paused value (within one frame). After destroy no frames are scheduled, the IntersectionObserver is disconnected, every listener it added is removed, destroyed is true, and every later method call is a silent no-op: none throws, schedules frames or changes the canvas"
         }
       ],
       "verification": [
@@ -293,15 +319,15 @@
       "acceptance": [
         {
           "id": "AC-007",
-          "given": "a display with three messages of different lengths, driven by render(ms) at 1000/30ms steps through a hold and a change",
+          "given": "a display with the mint preset's timing and three messages of different lengths, its loop paused, driven by render(ms) at 1000/30ms steps through a hold and a change",
           "when": "its grid, mask and characters are read at hold midpoints and every 5ms through the change",
-          "then": "grid dot coordinates are identical across all messages and through the change. Every mask entry is 0 or 1. Each changing slot shows at least two intermediate glyphs that are neither source nor target. Character updates occur at intervals of scrambleMs ±15ms. The time each slot settles on its target never decreases from left to right"
+          "then": "grid dot coordinates are identical across all messages and through the change. Every mask entry is 0 or 1. Each slot whose character changes shows at least two intermediate glyphs that are neither source nor target. Consecutive intermediate glyphs in a slot change at intervals of scrambleMs ±15ms. The time each changing slot settles on its target never decreases from left to right"
         },
         {
           "id": "AC-008",
-          "given": "the same display driven through the change",
+          "given": "the same display, its loop paused, driven through the change",
           "when": "its residual history is read after each render(ms)",
-          "then": "every residual entry marks only addresses that were lit in the previous signal and are unlit in the current one. No residual address is lit in the current signal. Entries older than 420ms are gone. At most five entries exist. With trail set to 0, no entries are created"
+          "then": "when each residual entry is created, it marks only addresses lit in the signal just replaced and unlit in the new signal. No residual address is lit in the current signal at any later step. Entries older than 420ms are gone. At most five entries exist. With trail set to 0, no entries are created"
         }
       ],
       "verification": [
@@ -328,7 +354,7 @@
       "acceptance": [
         {
           "id": "AC-009",
-          "given": "the package display and Datum-Works src/components/dot-matrix.ts at commit 9dcf5eb, read from a local Datum-Works checkout, each on its own canvas in one Chromium page with the same messages and single- and two-line layouts",
+          "given": "the package display and Datum-Works src/components/dot-matrix.ts at commit 9dcf5eb (read from a local Datum-Works checkout and mounted in a wrapper element with a canvas, as Datum requires), each on its own canvas with the same messages, both loops paused, in one Chromium page per layout: 1440x900 for the one-line layout and 390x844 for the two-line layout",
           "when": "both are driven by render(ms) from 0 to 12s at 1000/30ms steps",
           "then": "every frame's premultiplied mean pixel difference is at most 1/255 and the maximum per-pixel difference at most 8/255"
         }
@@ -340,7 +366,7 @@
             "AC-009"
           ],
           "layer": "e2e",
-          "method": "checks/e2e/parity.spec.ts takes the Datum-Works path from the DATUM_WORKS env var, checks out 9dcf5eb's dot-matrix.ts into a temp directory, bundles it with esbuild into the test page, and diffs the canvases frame by frame. Skips with a clear message when DATUM_WORKS is unset; the assessment must cite a run with it set."
+          "method": "checks/e2e/parity.spec.ts takes the Datum-Works path from the DATUM_WORKS env var, extracts 9dcf5eb's dot-matrix.ts with git show into a temp directory, bundles it with esbuild into the test page, pauses both displays, and diffs the canvases frame by frame at each viewport. Skips with a clear message when DATUM_WORKS is unset; the assessment must cite a run with it set."
         }
       ]
     },
@@ -375,7 +401,7 @@
             "AC-011"
           ],
           "layer": "unit",
-          "method": "checks/unit/content.test.ts runs Vitest with a canvas-capable DOM (happy-dom plus @napi-rs/canvas, or Vitest browser mode in Chromium) and compares masks, error types and messages, and pixel buffers before and after."
+          "method": "checks/unit/content.test.ts runs in Vitest browser mode on Chromium (Playwright provider) and compares masks, error types and messages, and pixel buffers before and after."
         }
       ]
     },
@@ -392,15 +418,15 @@
       "acceptance": [
         {
           "id": "AC-012",
-          "given": "a display whose settings were changed from a built-in preset",
-          "when": "toPreset() is serialised with JSON.stringify, parsed, and passed to loadPreset() on a new display with the same messages",
-          "then": "the result has kind 'dot-matrix' and version 1. getSettings() on both displays is deep-equal. render(ms) at 0, 2000 and 6000ms gives identical pixels on both canvases"
+          "given": "a display whose settings and messages were changed from a built-in preset",
+          "when": "toPreset() is serialised with JSON.stringify, parsed, and passed to loadPreset() on a new display, and both loops are paused",
+          "then": "the result has kind 'dot-matrix', version 1, settings with exactly the twelve setting keys, and the messages. getSettings() and the messages on both displays are deep-equal. render(ms) at 0, 2000 and 6000ms gives identical pixels on both canvases"
         },
         {
           "id": "AC-013",
           "given": "a running display",
-          "when": "loadPreset() receives kind 'phosphor', version 2, a non-object, or a settings value outside its range",
-          "then": "the first three throw a DotMatrixError naming the field and leave settings unchanged. The out-of-range value is clamped to its bound and reported in the returned warnings"
+          "when": "loadPreset() receives kind 'phosphor', version 2, a non-object, a setting of the wrong type, or a settings value outside its range",
+          "then": "the first four throw a DotMatrixError naming the field and leave settings and messages unchanged. The out-of-range value is clamped to its bound and reported in the returned warnings"
         },
         {
           "id": "AC-014",
@@ -418,7 +444,7 @@
             "AC-014"
           ],
           "layer": "unit",
-          "method": "checks/unit/presets.test.ts does the round-trip, rejection and clamping cases and compares mint against values copied into the test from Datum-Works 9dcf5eb, with the source line cited in a comment."
+          "method": "checks/unit/presets.test.ts does the round-trip, rejection and clamping cases and compares mint against values copied into the test from Datum-Works 9dcf5eb, with the source line cited in a comment. Runs in Vitest browser mode on Chromium (Playwright provider)."
         }
       ]
     },
@@ -602,7 +628,7 @@
           "id": "AC-022",
           "given": "the repository at the candidate head",
           "when": "LICENSE, packages/dot-matrix/LICENSE, ARTWORK.md and the tracked files are inspected",
-          "then": "both LICENSE files are the MIT text naming Fieldcraft Labs. ARTWORK.md states that the repository includes no Datum or third-party brand artwork, that example casings are original to the repository under the same licence, and that the packages ship no artwork. No tracked file has the same SHA-256 as any file under Datum-Works public/brand/ or design/ at 9dcf5eb"
+          "then": "both LICENSE files are the MIT text naming Fieldcraft Labs. ARTWORK.md states that the repository includes no Datum or third-party brand artwork, that example casings are original to the repository under the same licence, and that the packages ship no artwork. No tracked file has the same SHA-256 as any file under Datum-Works public/brand/ or design/ at 9dcf5eb. No tracked file under packages/ or playground/ contains 'datum' (case-insensitive), and no tracked file outside delivery/ and checks/ contains 'WHAT ARE YOU MAKING', 'IDEAS INTO MATTER' or \"LET'S MAKE IT REAL\""
         }
       ],
       "verification": [
@@ -612,7 +638,7 @@
             "AC-022"
           ],
           "layer": "static",
-          "method": "checks/boundary.mjs compares LICENSE files with the SPDX MIT template, checks ARTWORK.md for the three statements, and hashes git ls-files against hashes of Datum-Works public/brand/ and design/ (from DATUM_WORKS, or a committed list of hashes only)."
+          "method": "checks/boundary.mjs compares LICENSE files with the SPDX MIT template, checks ARTWORK.md for the three statements, and hashes git ls-files against hashes of Datum-Works public/brand/ and design/ (from DATUM_WORKS, or a committed list of hashes only). It also greps tracked files under packages/ and playground/ for 'datum', and tracked files outside delivery/ and checks/ for the three slogans."
         }
       ]
     },

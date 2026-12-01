@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Bare canvas fixture</title>
+		<style>
+			body { margin: 0; background: #000; }
+			canvas { display: block; width: 640px; height: 200px; }
+		</style>
+		<script type="module">
+			import * as dm from '/packages/dot-matrix/dist/index.js';
+			window.dm = dm;
+			window.fixtureReady = true;
+		</script>
+	</head>
+	<body><canvas id="c"></canvas></body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client", "@vitest/browser-playwright"],
+    "paths": {
+      "@fieldcraft-labs/shared": ["./packages/shared/src/index.ts"],
+      "@fieldcraft-labs/dot-matrix": ["./packages/dot-matrix/src/index.ts"]
+    }
+  },
+  "include": ["packages/shared/src", "packages/dot-matrix/src", "playground/src", "checks/unit", "checks/e2e", "vitest.config.ts", "playwright.config.ts"]
+}
